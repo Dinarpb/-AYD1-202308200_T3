@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PideYa</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container">
+            <a class="brand" asp-controller="Home" asp-action="Index">PideYa</a>
+            <div class="nav-links">
+                <a class="nav-link" asp-controller="Menu" asp-action="Index">Menú (Estudiante)</a>
+                <a class="nav-link" asp-controller="MenuAdmin" asp-action="Index">Admin Menú</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            PideYa &mdash; Tarea 3 (HU-04) &middot; ASP.NET Core MVC (.NET 10)
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

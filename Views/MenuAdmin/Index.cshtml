@@ -1,0 +1,46 @@
+@model List<PideYa.Web.Models.ProductoAdminVm>
+@{
+    ViewData["Title"] = "Administración de menú";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Administración de menú</h1>
+        <p class="subtitle">Listado completo de productos con control de estado activo / inactivo.</p>
+    </div>
+    <a class="btn btn-outline-neutral" asp-controller="Menu" asp-action="Index">Ver menú del estudiante</a>
+</div>
+
+<div class="card">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th class="text-end">Precio</th>
+                <th>Estado</th>
+                <th class="text-end">Acción</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="product-name">@p.Nombre</td>
+                    <td class="text-end">Q @p.Precio.ToString("N2")</td>
+                    <td>
+                        <span class="badge @(p.Activo ? "badge-success" : "badge-secondary")">
+                            @(p.Activo ? "Activo" : "Inactivo")
+                        </span>
+                    </td>
+                    <td class="text-end">
+                        <form asp-action="CambiarEstado" asp-route-id="@p.Id" method="post" class="inline-form">
+                            <button type="submit" class="btn btn-sm @(p.Activo ? "btn-outline-danger" : "btn-outline-success")">
+                                @(p.Activo ? "Desactivar" : "Activar")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
